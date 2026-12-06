@@ -3531,10 +3531,15 @@ body.theme-dark .algar-delivery-tooltip {
 </style>
 
 <style id="standalone-sbc-cloud-style">
+/* Exibe somente o guia SBC.CLOUD e evita altura excedente/rolagem vazia. */
 .nav-buttons-container, .top-sbc-panel { display: none !important; }
 .section-pane:not(#sbc2) { display: none !important; }
-#sbc2 { display: block !important; }
+#sbc2 { display: block !important; height: auto !important; min-height: 0 !important; }
 #sbc2 .ip-card.ut { display: none !important; }
+html, body { height: auto !important; min-height: 0 !important; }
+body { overflow-y: auto; }
+.container-main { height: auto !important; min-height: 0 !important; margin-bottom: 12px !important; padding-bottom: 22px !important; }
+#sbc2, #sbc2 * { max-height: none; }
 </style>
 </head>
 <body>

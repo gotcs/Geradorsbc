@@ -728,6 +728,21 @@
             transform: translateY(-2px);
         }
 
+        .nav-btn-home {
+            min-width: 46px;
+            min-height: 42px;
+            padding: 6px 12px;
+            font-size: 1.55rem;
+            line-height: 1;
+        }
+
+        .home-menu-icon {
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+            transform: translateY(-1px);
+        }
+
         .btn-primary {
             --bs-btn-bg: #2563eb;
             --bs-btn-border-color: #2563eb;
@@ -3584,7 +3599,7 @@ body.theme-dark .algar-delivery-tooltip {
 <!-- Conteúdo das Seções -->
 <div id="sectionsContent">
 <!-- Principal / visão geral -->
-<div class="section-pane d-none" id="principal">
+<div class="section-pane" id="principal">
 <div class="d-flex flex-column flex-md-row align-items-md-end gap-3 mt-3">
 <h5 class="section-title flex-grow-1 mb-0">PAINEL PRINCIPAL — GUIA RÁPIDO</h5>
 </div>
@@ -3891,84 +3906,8 @@ body.theme-dark .algar-delivery-tooltip {
 <div class="alert alert-warning" id="script-backup-warning" style="display: none;">Atenção: Sempre faça backup antes de alterar o Script <b id="script-name-backup">trunk.lua</b>.</div>
 </div>
 <!-- Padrão de Discagem -->
-<div class="section-pane d-none" id="discagem">
-<div class="attention-banner mt-3">
-                Atenção: Esta é a forma de discagem que a central precisa entregar para o SBC.
-            </div>
-<div class="d-flex flex-column flex-md-row align-items-md-end gap-3 mt-3">
-<h5 class="section-title dialing-section-header flex-grow-1 mb-0">LCR Padrão para as Centrais Cloud - <span class="text-primary" id="discagem-op-title">ALGAR</span></h5>
-<div style="min-width: 240px;">
-<label class="form-label fw-bold mb-1" for="operadora">Operadora</label>
-<select class="form-select" id="operadora" onchange="updateContent()">
-<option value="ALGAR">ALGAR</option>
-<option value="UNION">UNION</option>
-<option value="INTERIP">INTERIP</option>
-<option value="SATI">SATI</option>
-<option value="UNIFIQUE">UNIFIQUE</option>
-</select>
-</div>
-</div>
-<div class="dialing-main-card mt-3">
-<table class="dialing-main-table">
-<colgroup>
-<col class="dialing-col-call-type"/>
-<col class="dialing-col-pattern"/>
-<col class="dialing-col-user"/>
-<col class="dialing-col-delivery"/>
-</colgroup>
-<thead class="dialing-header">
-<tr>
-<th>Tipo de Chamada</th>
-<th>Padrão</th>
-<th>Como Usuário Disca <span class="sem-zero-note sem-zero-tooltip" tabindex="0">(Sem 0)<span class="sem-zero-tooltip-text" role="tooltip">Usuário não deve discar 0 para fazer ligação de longa distância.</span></span></th>
-<th>
-<span class="dialing-rules-header-wrap">
-<span class="dialing-rules-header-top">
-<label class="dialing-rules-toggle" title="Ativar Regras de Discagem">
-<input id="dialingRulesToggle" onchange="handleDialingRulesToggle(this)" type="checkbox"/>
-<span>Regras de Discagem</span>
-</label>
-</span>
-<span class="dialing-delivery-heading" id="deliveryHeaderLabel">Entrega Operadora</span>
-</span>
-</th>
-</tr>
-</thead>
-<tbody id="discagem-table-body">
-<!-- Conteúdo injetado via JS -->
-</tbody>
-</table>
-</div>
-</div>
+<div class="section-pane d-none" id="discagem"><iframe id="discagem-frame" loading="eager" onload="setupDiscagemFrame()" src="padrao-discagem.html" style="display:block;width:100%;height:760px;min-height:520px;border:0;border-radius:12px;background:transparent;" title="Guia independente Padrão de Discagem"></iframe></div>
 <!-- Modal Regras de Discagem -->
-<div aria-labelledby="dialingRulesModalTitle" aria-modal="true" class="dialing-rules-modal-backdrop" id="dialingRulesModalBackdrop" onclick="handleDialingRulesBackdropClick(event)" role="dialog">
-<div class="dialing-rules-modal">
-<div class="dialing-rules-modal-header">
-<h5 class="dialing-rules-modal-title" id="dialingRulesModalTitle">Regras de Discagem</h5>
-<button aria-label="Fechar" class="dialing-rules-modal-close" onclick="closeDialingRulesModal()" type="button">✕</button>
-</div>
-<div class="dialing-rules-modal-body">
-<table aria-label="Regras de Discagem" class="dialing-rules-table">
-<thead>
-<tr>
-<th class="rule-small">Incluir</th>
-<th class="rule-small">Remover</th>
-<th>Padrão de Destino</th>
-</tr>
-</thead>
-<tbody>
-<tr><td><input class="rule-input" value=""/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="0[3589]00XX."/></td></tr>
-<tr><td><input class="rule-input" value=""/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="1XX"/></td></tr>
-<tr><td><input class="rule-input" value=""/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="1XXX"/></td></tr>
-<tr><td><input class="rule-input" value=""/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="1XXXX"/></td></tr>
-<tr><td><input class="rule-input" value="47"/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="[2-5]XXXXXXX"/></td></tr>
-<tr><td><input class="rule-input" value="47"/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="[9]XXXXXXXX"/></td></tr>
-<tr><td><input class="rule-input" value=""/></td><td><input class="rule-input" value=""/></td><td><input class="rule-input" value="ZZ[2-5]XXXXXXX"/></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
 <!-- Popup Imagem - Portas Padrão -->
 <div aria-labelledby="sipImageModalTitle" aria-modal="true" class="sip-image-modal-backdrop" id="sipImageModalBackdrop" onclick="handleSipImageBackdropClick(event)" role="dialog">
 <div class="sip-image-modal">
@@ -4297,6 +4236,11 @@ body.theme-dark .algar-delivery-tooltip {
         if (configFrame && configFrame.contentWindow) {
             configFrame.contentWindow.postMessage({ type: 'sbc-theme-change', theme: isDark ? 'dark' : 'light' }, '*');
         }
+
+        const discagemFrame = document.getElementById('discagem-frame');
+        if (discagemFrame && discagemFrame.contentWindow) {
+            discagemFrame.contentWindow.postMessage({ type: 'sbc-theme-change', theme: isDark ? 'dark' : 'light' }, '*');
+        }
     }
 
     function toggleTheme() {
@@ -4364,7 +4308,7 @@ body.theme-dark .algar-delivery-tooltip {
 
     let ddrRowCount = 0;
     let urlManualOverride = false;
-    let currentActiveSection = 'sbc2';
+    let currentActiveSection = 'principal';
     
     let sectionSelections = {
         'sbc1-2': null, 'sbc1-3': null, 'sbc1-4': null,
@@ -4847,6 +4791,9 @@ body.theme-dark .algar-delivery-tooltip {
         }
     }
 function handleTypeChange() {
+        // Alterar o tipo de central não deve tirar o usuário do guia atual.
+        // Só alterna entre SBC.NET.BR e SBC.CLOUD se ele já estiver em um guia SBC.
+        const estavaNoGuiaSbc = currentActiveSection === 'sbc1' || currentActiveSection === 'sbc2';
         const tipo = document.getElementById('tipoCentral').value;
         const urlInput = document.getElementById('urlCliente');
         const ipInput = document.getElementById('ipServidor');
@@ -4859,13 +4806,13 @@ function handleTypeChange() {
             ipInput.value = ''; 
             labelIp.innerHTML = 'IP Servidor <span id="ipServidorNota" class="label-note">(Endereço IP da interface do PABX)</span>';
             if (!urlManualOverride && nome !== "") urlInput.value = nome + '.wonit.net.br';
-            showSection('sbc1');
+            if (estavaNoGuiaSbc) showSection('sbc1');
         } else {
             urlInput.placeholder = 'cliente.wonit.cloud';
             ipInput.value = '143.0.121.185'; 
             labelIp.innerHTML = 'IP SBC.cloud <span id="ipServidorNota" class="label-note">(sbc.wonit.cloud)</span>';
             if (!urlManualOverride && nome !== "") urlInput.value = nome + '.wonit.cloud';
-            showSection('sbc2');
+            if (estavaNoGuiaSbc) showSection('sbc2');
         }
         renderNavButtons();
         updateDestinoOptions();
@@ -5152,7 +5099,7 @@ function handleTypeChange() {
         const sbcSection = (tipo === 'S1') ? 'sbc2' : 'sbc1';
         const sbcLabel = (tipo === 'S1') ? 'SBC.CLOUD' : 'SBC.NET.BR (Utech)';
         const btns = [
-            { id: 'principal', label: 'PRINCIPAL' },
+            { id: 'principal', label: '<span class="home-menu-icon" aria-hidden="true">⌂</span>', title: 'Menu principal', ariaLabel: 'Abrir menu principal', iconOnly: true },
             { id: 'sbc', label: sbcLabel },
             { id: 'script', label: 'CONFIGURAÇÃO SCRIPT' },
             { id: 'discagem', label: 'PADRÃO DISCAGEM' },
@@ -5161,13 +5108,16 @@ function handleTypeChange() {
             { id: 'meta', label: 'META' },
             { id: 'observacoes', label: 'OBSERVAÇÕES' }
         ];
+        // Ordem dos guias: menu principal primeiro, seguido dos guias técnicos.
         const order = ['principal', 'sbc', 'script', 'discagem', 'portasPadrao', 'gupshup', 'meta', 'observacoes'];
         let html = "";
         order.forEach(id => {
             const btn = btns.find(b => b.id === id);
             const sbcActive = id === 'sbc' && (currentActiveSection === 'sbc1' || currentActiveSection === 'sbc2');
             const activeClass = (sbcActive || currentActiveSection === id) ? 'btn-primary' : 'btn-outline-primary';
-            html += `<button class="btn nav-btn ${activeClass}" onclick="showSection('${id}')">${btn.label}</button>`;
+            const title = btn.title ? ` title="${btn.title}" aria-label="${btn.ariaLabel}"` : '';
+            const iconClass = btn.iconOnly ? ' nav-btn-home' : '';
+            html += `<button class="btn nav-btn${iconClass} ${activeClass}"${title} onclick="showSection('${id}')">${btn.label}</button>`;
         });
         container.innerHTML = html;
         updateContent();
@@ -5785,8 +5735,19 @@ end
         }
     });
 
+    // Inicializa os campos sem permitir que handleTypeChange selecione o SBC.
     handleTypeChange();
-    showSection('principal');
+
+    function openDefaultGuide() {
+        showSection('principal');
+    }
+
+    // O Menu Principal é sempre o guia inicial ao abrir, atualizar ou restaurar a página.
+    openDefaultGuide();
+    window.addEventListener('DOMContentLoaded', openDefaultGuide, { once: true });
+    window.addEventListener('load', openDefaultGuide);
+    window.addEventListener('pageshow', openDefaultGuide);
+
     updateIpHighlight();
     updateDestinoOptions();
     updateDdrHighlight();
@@ -5875,6 +5836,26 @@ end
         }
     }
     window.addEventListener('load', function () { setupConfigScriptFrame(); });
+
+
+    function setupDiscagemFrame() {
+        const frame = document.getElementById('discagem-frame');
+        if (!frame) return;
+        try {
+            const doc = frame.contentDocument;
+            if (!doc) return;
+            const theme = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
+            frame.contentWindow.postMessage({ type: 'sbc-theme-change', theme }, '*');
+            const pane = doc.getElementById('discagem');
+            if (pane && window.ResizeObserver && !frame.dataset.resizeReady) {
+                const resize = () => { frame.style.height = Math.max(520, pane.scrollHeight + 48) + 'px'; };
+                new ResizeObserver(resize).observe(pane);
+                resize();
+                frame.dataset.resizeReady = '1';
+            } else if (pane) { frame.style.height = Math.max(520, pane.scrollHeight + 48) + 'px'; }
+        } catch (e) { console.warn('Não foi possível ajustar o guia Padrão de Discagem:', e); }
+    }
+    window.addEventListener('load', setupDiscagemFrame);
 </script>
 </body>
 </html>
