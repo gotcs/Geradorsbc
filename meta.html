@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Meta | WhatsApp Business Platform</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f7fb;line-height:1.58}
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,28px);background:linear-gradient(135deg,#f4f7fb,#eef5f5)}
+main{max-width:1180px;margin:auto}.hero{padding:24px;border-radius:16px;background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;box-shadow:0 12px 28px #0f172a1c}
+.hero h1{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2rem)}.hero p{margin:0;opacity:.94}
+.toolbar{position:sticky;top:0;z-index:5;margin:16px 0;padding:10px;background:#f4f7fbeF;backdrop-filter:blur(10px);border:1px solid #dce5ef;border-radius:12px}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid #bdcbd8;border-radius:9px;font:inherit;background:#fff;color:#172033}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}nav a{font-size:.82rem;font-weight:700;color:#075e54;text-decoration:none;padding:6px 10px;border:1px solid #b8d8d2;border-radius:999px;background:#fff}
+section,.panel{margin:16px 0;padding:20px;background:#fff;border:1px solid #dce5ef;border-radius:14px;box-shadow:0 3px 12px #0f172a0a}
+h2{margin:0 0 12px;color:#075e54;font-size:1.22rem}h3{margin:18px 0 8px;font-size:1rem;color:#1d4ed8}
+p{margin:8px 0}ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{padding:14px;border:1px solid #dce5ef;border-radius:10px;background:#f8fafc}.tile strong{display:block;color:#075e54;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}th,td{text-align:left;padding:10px;border:1px solid #dce5ef;vertical-align:top}th{background:#e8f3f1;color:#075e54}
+code{background:#eef2f7;padding:2px 5px;border-radius:4px;color:#7c2d12;overflow-wrap:anywhere}
+.callout{padding:12px 14px;border-left:4px solid #0d9488;background:#e9f7f4;border-radius:8px;margin:12px 0}
+.warn{border-left-color:#d97706;background:#fff7e6}.danger{border-left-color:#dc2626;background:#fff0f0}
+a{color:#075e54}.source-links li{overflow-wrap:anywhere}
+.error-code{white-space:nowrap;font-weight:800;color:#991b1b}
+footer{padding:18px;text-align:center;color:#64748b;font-size:.82rem}
+[hidden]{display:none!important}
+@media(max-width:650px){body{padding:10px}section,.panel{padding:15px}table{display:block;overflow-x:auto;white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>Meta — WhatsApp Business Platform</h1>
+<p>Guia de referência da API oficial: configuração, regras de envio, templates, webhooks, qualidade e diagnóstico dos principais erros.</p>
+</header>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="Pesquisar assunto, código de erro ou palavra-chave..." aria-label="Pesquisar no guia">
+<nav>
+<a href="#fundamentos">Fundamentos</a><a href="#configuracao">Configuração</a><a href="#envio">Regras de envio</a>
+<a href="#templates">Templates</a><a href="#webhooks">Webhooks</a><a href="#erros">Erros comuns</a><a href="#checklist">Checklist</a>
+</nav>
+</div>
+
+<div id="guideContent">
+<section id="fundamentos" data-searchable>
+<h2>1. Fundamentos da API oficial</h2>
+<div class="grid">
+<div class="tile"><strong>WhatsApp Business Platform</strong>Plataforma oficial para comunicação empresarial por integração de sistemas, aplicações e provedores.</div>
+<div class="tile"><strong>Cloud API</strong>API hospedada pela Meta para envio e recebimento de mensagens por requisições HTTP e eventos via webhook.</div>
+<div class="tile"><strong>WABA</strong>WhatsApp Business Account: conta empresarial que reúne os números e configurações do WhatsApp.</div>
+<div class="tile"><strong>Phone Number ID</strong>Identificador do número dentro da plataforma. É utilizado nos endpoints de envio e gerenciamento.</div>
+<div class="tile"><strong>Access Token</strong>Credencial usada para autenticar as chamadas à Graph API. Deve ser protegida e renovada conforme sua configuração.</div>
+<div class="tile"><strong>Webhook</strong>Notificação enviada pela Meta ao sistema integrado sobre mensagens recebidas, atualizações de status e determinados erros.</div>
+</div>
+</section>
+
+<section id="configuracao" data-searchable>
+<h2>2. Principais itens de configuração</h2>
+<ul>
+<li><b>Portfólio empresarial da Meta:</b> empresa e ativos devem estar corretamente associados e com acesso administrativo adequado.</li>
+<li><b>Conta WhatsApp Business (WABA):</b> confirmar o ID da conta e sua situação no WhatsApp Manager.</li>
+<li><b>Número de telefone:</b> validar propriedade, país, formato internacional, status de registro e nome de exibição aprovado.</li>
+<li><b>Token de acesso:</b> conferir validade, usuário do sistema e permissões necessárias, especialmente <code>whatsapp_business_messaging</code> e <code>whatsapp_business_management</code> conforme a operação.</li>
+<li><b>Aplicativo e versão da Graph API:</b> utilizar endpoint e versão suportados, com IDs correspondentes ao ativo correto.</li>
+<li><b>Webhooks:</b> configurar URL HTTPS acessível, validação do endpoint e assinatura dos campos necessários, incluindo <code>messages</code>.</li>
+<li><b>Pagamentos e faturamento:</b> conferir conta de pagamento, linha de crédito, moeda, fuso horário e situação de cobrança quando aplicável.</li>
+</ul>
+<div class="callout warn">Não compartilhe tokens, PIN de verificação em duas etapas ou credenciais em chamados, prints ou logs públicos. Armazene-os em local seguro e aplique o menor conjunto de permissões necessário.</div>
+</section>
+
+<section id="envio" data-searchable>
+<h2>3. Regras principais para envio de mensagens</h2>
+<h3>Janela de atendimento de 24 horas</h3>
+<p>Quando o usuário envia uma mensagem para a empresa, abre-se uma janela de atendimento de 24 horas contada a partir da última mensagem recebida do usuário. Dentro dessa janela, a empresa pode responder com mensagens livres, respeitando as políticas aplicáveis.</p>
+<p>Fora da janela, o contato iniciado pela empresa deve utilizar um template aprovado e adequado à finalidade da mensagem.</p>
+<h3>Opt-in e políticas</h3>
+<ul>
+<li>Obtenha e registre consentimento adequado para comunicações iniciadas pela empresa.</li>
+<li>Respeite pedidos de interrupção, bloqueios e preferências do usuário.</li>
+<li>Evite disparos inesperados, repetitivos ou que possam gerar denúncias e bloqueios.</li>
+<li>Use a categoria correta do template e conteúdo compatível com as políticas do WhatsApp.</li>
+</ul>
+<h3>Qualidade e limites</h3>
+<p>A qualidade do número e dos templates influencia a capacidade de envio e a aplicação de restrições. Monitore a qualidade no WhatsApp Manager e acompanhe limites de taxa, throughput e mensagens para o mesmo destinatário.</p>
+</section>
+
+<section id="templates" data-searchable>
+<h2>4. Templates de mensagem</h2>
+<p>Templates são modelos previamente submetidos à análise da Meta. Os principais grupos são:</p>
+<div class="grid">
+<div class="tile"><strong>Utility</strong>Atualizações ou informações relacionadas a uma solicitação, transação ou serviço do usuário.</div>
+<div class="tile"><strong>Marketing</strong>Campanhas, ofertas, divulgação e mensagens promocionais. Estão sujeitas às regras e controles específicos de marketing.</div>
+<div class="tile"><strong>Authentication</strong>Códigos de autenticação e verificação de identidade, seguindo os formatos permitidos.</div>
+</div>
+<h3>Validações antes do disparo</h3>
+<ul>
+<li>Nome do template exatamente igual ao aprovado.</li>
+<li>Idioma/locale correspondente ao cadastro.</li>
+<li>Categoria e status aprovados e ativos.</li>
+<li>Quantidade e ordem de variáveis compatíveis com o modelo.</li>
+<li>Formato correto dos parâmetros, cabeçalho, corpo, rodapé e botões.</li>
+<li>Mídia compatível com o tipo de cabeçalho e com os requisitos de formato/tamanho.</li>
+</ul>
+<div class="callout">Se o template for pausado ou desativado por baixa qualidade, interrompa o uso e revise conteúdo, público, consentimento e frequência. Não tente contornar a restrição repetindo o mesmo envio.</div>
+</section>
+
+<section id="webhooks" data-searchable>
+<h2>5. Webhooks e acompanhamento de status</h2>
+<p>Uma requisição aceita pela API não significa necessariamente que a mensagem foi entregue ao destinatário. Acompanhe os eventos de status recebidos pelo webhook.</p>
+<table>
+<thead><tr><th>Status</th><th>Interpretação prática</th></tr></thead>
+<tbody>
+<tr><td><code>sent</code></td><td>Mensagem encaminhada para processamento/envio pela plataforma.</td></tr>
+<tr><td><code>delivered</code></td><td>Mensagem entregue ao dispositivo/conta do destinatário.</td></tr>
+<tr><td><code>read</code></td><td>Mensagem marcada como lida, quando o evento está disponível.</td></tr>
+<tr><td><code>failed</code></td><td>Falha no envio ou entrega; consultar o objeto <code>errors</code>, o código e os detalhes.</td></tr>
+</tbody>
+</table>
+<div class="callout warn">O diagnóstico deve considerar tanto o retorno síncrono da chamada HTTP quanto os eventos assíncronos do webhook. Algumas falhas aparecem somente após a aceitação inicial da requisição.</div>
+</section>
+
+<section id="erros" data-searchable>
+<h2>6. Principais erros de envio e como tratar</h2>
+<p>Resumo operacional de códigos recorrentes documentados pela Meta. A descrição completa e atualizada deve sempre ser conferida na documentação oficial, pois os detalhes podem variar conforme o endpoint, a versão e o contexto da conta.</p>
+<table>
+<thead><tr><th>Código</th><th>Significado</th><th>Ação recomendada</th></tr></thead>
+<tbody>
+<tr><td class="error-code">0 / 190</td><td>Falha de autenticação ou token expirado/inválido.</td><td>Gerar/renovar token, validar usuário do sistema, permissões e vínculo com os ativos.</td></tr>
+<tr><td class="error-code">3 / 10 / 131005</td><td>Permissão ausente ou removida.</td><td>Conferir permissões do aplicativo e acesso à WABA/número; validar o token no depurador.</td></tr>
+<tr><td class="error-code">100 / 131008 / 131009</td><td>Parâmetro inválido, obrigatório ausente ou valor fora do formato esperado.</td><td>Revisar JSON, endpoint, IDs, telefone em formato internacional e campos obrigatórios.</td></tr>
+<tr><td class="error-code">130429</td><td>Limite de throughput da Cloud API atingido.</td><td>Reduzir a taxa de envio, aplicar fila/controle de concorrência e retentar com espera progressiva.</td></tr>
+<tr><td class="error-code">131026</td><td>Mensagem não pôde ser entregue.</td><td>Validar se o destinatário utiliza WhatsApp, se pode receber mensagens e se o aplicativo está atualizado. Não assumir que toda ocorrência é número inválido.</td></tr>
+<tr><td class="error-code">131031</td><td>Conta WhatsApp Business restrita/desabilitada ou dado de verificação inconsistente.</td><td>Verificar qualidade, políticas, status da conta e PIN de verificação em duas etapas.</td></tr>
+<tr><td class="error-code">131042</td><td>Problema relacionado a pagamento/faturamento.</td><td>Conferir conta de pagamento, linha de crédito, moeda, fuso horário e situação da WABA.</td></tr>
+<tr><td class="error-code">131045</td><td>Erro de registro do número de telefone.</td><td>Verificar se o número foi validado e registrado corretamente na plataforma.</td></tr>
+<tr><td class="error-code">131047</td><td>Janela de atendimento de 24 horas encerrada.</td><td>Enviar um template aprovado em vez de uma mensagem livre.</td></tr>
+<tr><td class="error-code">131048</td><td>Restrição de envio associada a volume, bloqueios ou denúncias.</td><td>Verificar qualidade do número, reduzir disparos e revisar consentimento e público.</td></tr>
+<tr><td class="error-code">131049</td><td>Mensagem não entregue para preservar o engajamento saudável do ecossistema.</td><td>Não insistir em reenvios imediatos; revisar frequência e estratégia. Aguardar conforme orientação da Meta.</td></tr>
+<tr><td class="error-code">131050</td><td>Destinatário optou por não receber mensagens de marketing da empresa.</td><td>Não reenviar marketing para esse usuário; respeitar a preferência.</td></tr>
+<tr><td class="error-code">131051</td><td>Tipo de mensagem não suportado.</td><td>Revisar o tipo de mensagem e utilizar um formato suportado pelo endpoint.</td></tr>
+<tr><td class="error-code">131053</td><td>Falha ao enviar mídia.</td><td>Verificar MIME type, formato, tamanho, URL/acesso ao arquivo e requisitos da mídia.</td></tr>
+<tr><td class="error-code">131056</td><td>Excesso de mensagens do mesmo remetente para o mesmo destinatário em curto período.</td><td>Aplicar intervalo por destinatário e retentar após aguardar.</td></tr>
+<tr><td class="error-code">132000</td><td>Quantidade de parâmetros diferente da quantidade de variáveis do template.</td><td>Conferir número, ordem e posição das variáveis.</td></tr>
+<tr><td class="error-code">132001</td><td>Template inexistente no idioma informado ou ainda não aprovado.</td><td>Conferir nome exato, idioma e status de aprovação.</td></tr>
+<tr><td class="error-code">132007</td><td>Conteúdo do template viola política do WhatsApp.</td><td>Revisar o texto e as políticas; ajustar e submeter novamente.</td></tr>
+<tr><td class="error-code">132012</td><td>Formato dos parâmetros do template incompatível.</td><td>Conferir tipo e estrutura dos parâmetros enviados.</td></tr>
+<tr><td class="error-code">132015 / 132016</td><td>Template pausado ou desativado por baixa qualidade.</td><td>Revisar conteúdo e qualidade; usar outro template somente se aprovado e adequado.</td></tr>
+<tr><td class="error-code">131000 / 131016 / 133004</td><td>Erro desconhecido ou indisponibilidade temporária.</td><td>Consultar status da plataforma, guardar o identificador da falha e retentar com política controlada se apropriado.</td></tr>
+</tbody>
+</table>
+<div class="callout danger"><b>Importante:</b> não faça retry indiscriminado. Erros de permissão, política, template, opt-out ou número bloqueado exigem correção da causa; repetir a mesma requisição pode gerar novas falhas ou agravar restrições.</div>
+</section>
+
+<section id="checklist" data-searchable>
+<h2>7. Checklist rápido para investigar falha de envio</h2>
+<ol>
+<li>Registrar data/hora, número remetente, destinatário, WABA ID, Phone Number ID e identificador da mensagem, sem expor tokens.</li>
+<li>Capturar o HTTP status e o objeto <code>error.code</code>, <code>error_data.details</code> e <code>fbtrace_id</code>, quando disponível.</li>
+<li>Verificar o webhook de status e confirmar se a falha ocorreu na chamada ou depois da aceitação.</li>
+<li>Conferir janela de 24 horas ou aprovação/categoria/idioma do template.</li>
+<li>Validar token, permissões, registro do número, faturamento e situação da conta.</li>
+<li>Verificar qualidade, limites de envio, frequência por destinatário e preferências do usuário.</li>
+<li>Aplicar correção específica e só então realizar novo teste controlado.</li>
+</ol>
+</section>
+
+<section class="source-links" data-searchable>
+<h2>8. Documentação e ferramentas oficiais</h2>
+<ul>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview" target="_blank" rel="noopener noreferrer">Visão geral da WhatsApp Business Platform</a></li>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes" target="_blank" rel="noopener noreferrer">Lista oficial de códigos de erro da Meta</a></li>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview" target="_blank" rel="noopener noreferrer">Documentação de templates</a></li>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks" target="_blank" rel="noopener noreferrer">Documentação de webhooks</a></li>
+<li><a href="https://developers.facebook.com/tools/debug/accesstoken" target="_blank" rel="noopener noreferrer">Depurador de Access Token</a></li>
+<li><a href="https://metastatus.com/whatsapp-business-api" target="_blank" rel="noopener noreferrer">Status da WhatsApp Business Platform</a></li>
+<li><a href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Meta Business Suite</a></li>
+</ul>
+</section>
+</div>
+<footer>Guia de referência técnica — consulte sempre a documentação oficial da Meta para confirmar regras, limites e códigos vigentes.</footer>
+</main>
+<script>
+const search = document.getElementById('search');
+const blocks = [...document.querySelectorAll('[data-searchable]')];
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLocaleLowerCase('pt-BR');
+  blocks.forEach(block => {
+    block.hidden = !!q && !block.innerText.toLocaleLowerCase('pt-BR').includes(q);
+  });
+});
+</script>
+</body>
+</html>
