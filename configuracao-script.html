@@ -3558,7 +3558,140 @@ body, .container-main, #sectionsContent { margin-top: 0 !important; padding-top:
 @media (max-width: 767.98px) {
   #script .header-client-info-script-copy .card-body { padding: 16px; }
 }
-</style></head>
+</style><style id="tema-painel-de-rede">
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* Opção 3: painel de rede em azul, ciano e verde-água. O tema escuro não é alterado. */
+body:not(.theme-dark) {
+  --font-ui: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --primary: #0369a1; --primary-strong: #075985; --primary-soft: #d5f1fb;
+  --text: #06283d; --text-soft: #2d4d61; --text-muted: #4d6b7d;
+  --surface-muted: #f0f9fc; --surface-subtle: #e3f3f8; --border: #c4e0ea; --border-strong: #9cc8d8;
+  --code-bg: #eef9fb; --code-text: #06283d; --table-stripe: #f4fbfc;
+  --focus-ring: rgba(6,182,212,.3);
+  --shadow-sm: 0 2px 8px rgba(3,105,161,.09);
+  --shadow-md: 0 12px 28px rgba(3,105,161,.15);
+  --rede: linear-gradient(105deg, #0b3a75, #036a9c 55%, #0a766e);
+  --sinal: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  /* trilhas de circuito sobre degradê */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%230284c7' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 40h45l20 20h50l20-20h25M40 160v-35l20-20h40M120 0v25L100 45'/%3E%3Ccircle cx='100' cy='105' r='4'/%3E%3Ccircle cx='100' cy='45' r='4'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #e0f2fe, #ecfeff 45%, #dcf7ee);
+  background-attachment: fixed;
+}
+body:not(.theme-dark) .container-main {
+  background: linear-gradient(180deg, #fff, #f5fcfd);
+  border: 1px solid var(--border-strong); border-top: 0;
+  box-shadow: 0 26px 60px rgba(3,84,120,.16);
+  position: relative;
+}
+body:not(.theme-dark) .container-main::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 12px 12px 0 0; background: var(--sinal);
+}
+
+/* Cabeçalho */
+body:not(.theme-dark) .app-header {
+  border: 1px solid var(--border); border-radius: 4px 28px;
+  padding-top: 26px; padding-bottom: 28px;
+  background: linear-gradient(110deg, #e0f2fe, #f4feff 50%, #e0faef);
+}
+body:not(.theme-dark) .app-header h1 {
+  font-family: "Chakra Petch", var(--font-ui); font-weight: 700; letter-spacing: 0; text-shadow: none;
+  color: #0b3a75 !important;
+}
+body:not(.theme-dark) .app-header::after { width: 60%; height: 4px; background: var(--sinal); }
+
+/* Seções: rótulo com luz de status */
+body:not(.theme-dark) .section-title {
+  font-family: "Chakra Petch", var(--font-ui);
+  background: linear-gradient(90deg, #d9f0fb, #e4faf4 45%, transparent);
+  border: 0; border-bottom: 2px solid var(--border-strong); border-radius: 4px 18px 0 0; box-shadow: none;
+}
+body:not(.theme-dark) .section-title::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%; background: #059669; box-shadow: 0 0 0 4px rgba(16,185,129,.2);
+}
+
+/* Cartões em corte assimétrico */
+body:not(.theme-dark) .card { border-radius: 4px 20px; }
+body:not(.theme-dark) .ip-card,
+body:not(.theme-dark) .sip-info-box { background: linear-gradient(140deg, #fff, #eefafd); border-radius: 4px 16px; }
+body:not(.theme-dark) .ip-card.ut { border-left-color: #0d9488; }
+body:not(.theme-dark) .ip-card.ut .ip-card-header { color: #0f766e; }
+body:not(.theme-dark) .card-header.bg-primary,
+body:not(.theme-dark) .legacy-header-dark { background: var(--rede) !important; border-color: #06b6d4; }
+body:not(.theme-dark) .card-header.bg-success { background: linear-gradient(105deg, #065f46, #0f766e) !important; }
+body:not(.theme-dark) .card-header.bg-warning { background: linear-gradient(105deg, #fcd97a, #fdebad) !important; }
+body:not(.theme-dark) .variable-display { color: #0f766e !important; }
+
+/* Botões, campos e blocos */
+body:not(.theme-dark) .btn { border-radius: 4px 12px; font-weight: 700; }
+body:not(.theme-dark) .btn-primary,
+body:not(.theme-dark) .btn-primary:hover,
+body:not(.theme-dark) .btn-primary:active,
+body:not(.theme-dark) .btn-outline-primary:hover,
+body:not(.theme-dark) .btn-outline-primary.active { background: var(--rede); border-color: transparent; color: #fff; }
+body:not(.theme-dark) .btn-primary:hover { filter: brightness(1.12); }
+body:not(.theme-dark) .btn-outline-primary { color: var(--primary-strong); border-color: var(--border-strong); }
+body:not(.theme-dark) .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+body:not(.theme-dark) .code-block { background: linear-gradient(160deg, #f4fcfd, #e9f7fa); border-left: 5px solid #0891b2; }
+body:not(.theme-dark) .item-checkbox-container:hover:not(.disabled) { background: #e3f6fb; border-color: var(--border-strong); }
+</style>
+<style id="tema-escuro-suave">
+/* Tema escuro suave em azul-petróleo. O tema claro não é alterado. */
+body.theme-dark {
+--font-ui:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+--primary:#7dd3fc;--primary-strong:#bae6fd;--primary-soft:#155066;
+--page-bg:#0c2e3d;--surface:#103849;--surface-raised:#144153;--surface-muted:#184a5d;--surface-subtle:#1d5468;
+--text:#f4fbff;--text-soft:#e0f0f8;--text-muted:#c3dbe8;--border:#2a6478;--border-strong:#3d8095;
+--code-bg:#092633;--code-text:#f4fbff;--table-stripe:#184a5d;--input-bg:#08222e;--input-text:#f4fbff;
+--focus-ring:rgba(103,232,249,.35);--shadow-sm:0 2px 8px rgba(8,35,52,.2);--shadow-md:0 12px 26px rgba(8,35,52,.26);--shadow-lg:0 24px 55px rgba(8,35,52,.3);
+--radius-sm:4px;--radius-md:8px;--radius-lg:12px;
+background:linear-gradient(160deg,#103a4d,#0c2e3d 50%,#0c3836);background-attachment:fixed;
+}
+body.theme-dark .container-main { background:linear-gradient(180deg,#113a4b,#0f3444);border-top:4px solid #67e8f9; }
+body.theme-dark .app-header { border:1px solid var(--border);border-radius:4px 28px;padding-top:26px;padding-bottom:28px;background:linear-gradient(110deg,#16506a,#124459 50%,#12504c); }
+body.theme-dark .app-header h1 { font-family:"Chakra Petch",var(--font-ui);color:#fff!important;text-shadow:none;letter-spacing:0; }
+body.theme-dark .app-header::after { width:60%;height:4px;background:linear-gradient(90deg,#7dd3fc,#67e8f9,#6ee7b7); }
+body.theme-dark .section-title, body.theme-dark .section-title.item2-title, body.theme-dark #script .section-title, body.theme-dark #discagem .dialing-section-header { font-family:"Chakra Petch",var(--font-ui);color:#fff!important;background:linear-gradient(90deg,#19566d,#175450 55%,transparent);border:0;border-bottom:2px solid var(--border-strong);border-radius:4px 18px 0 0;box-shadow:none; }
+body.theme-dark .card { border-radius:4px 20px; }
+body.theme-dark .ip-card { background:var(--surface-muted);border-radius:4px 16px; }
+body.theme-dark .ip-card.ut { border-left-color:#5eead4; }
+body.theme-dark .ip-card.ut .ip-card-header { color:#99f6e4; }
+body.theme-dark .card-header.bg-primary, body.theme-dark .legacy-header-dark { background:linear-gradient(105deg,#1d6395,#1a7f9c 55%,#1c8275)!important;border-color:#67e8f9; }
+body.theme-dark .card-header.bg-success, body.theme-dark .table .dialing-header th, body.theme-dark .dialing-header th, body.theme-dark .dialing-main-table thead.dialing-header tr { background:linear-gradient(105deg,#1b7a62,#1f8a80)!important; }
+body.theme-dark .card-header.bg-warning { background:linear-gradient(105deg,#8a6a1f,#9a7b26)!important;border-color:#fcd34d; }
+body.theme-dark .btn { border-radius:4px 12px; }
+body.theme-dark .btn-primary, body.theme-dark .btn-outline-primary.active, body.theme-dark .btn-outline-primary:hover { background:linear-gradient(105deg,#1f74ad,#178a86);border-color:#7dd3fc;color:#fff; }
+body.theme-dark .code-block, body.theme-dark #script .code-block { background:var(--code-bg);color:var(--code-text);border-color:var(--border-strong);border-left:5px solid #67e8f9; }
+body.theme-dark .sip-info-box, body.theme-dark .dialing-value-box, body.theme-dark .dialing-rule-row-grid .rule-input, body.theme-dark .password-strength-indicator, body.theme-dark .password-copy-btn, body.theme-dark #script .lua-client-copy-btn, body.theme-dark #script .lua-comment-toggle { background:var(--input-bg);color:var(--input-text);border-color:var(--border-strong); }
+body.theme-dark #script .lua-script-actions, body.theme-dark .observacoes-fun-popup { background:var(--surface-muted); }
+body.theme-dark footer { background:#08222e;color:#d6e9f3; }
+body.theme-dark .variable-display, body.theme-dark .legacy-info-table td { color:#99f6e4!important; }
+body.theme-dark .sem-zero-tooltip, body.theme-dark .lua-route-variable, body.theme-dark .password-chunk:nth-child(4n) { color:#67e8f9!important; }
+</style>
+<style id="destaque-variavel-cliente">
+/* Variável do cliente: cor mais forte e negrito */
+body:not(.theme-dark) .variable-display,
+body:not(.theme-dark) #sbc2-cliente-var a { color: #005a4b !important; font-weight: 900 !important; }
+body.theme-dark .variable-display,
+body.theme-dark #sbc2-cliente-var a { color: #3dffd0 !important; font-weight: 900 !important; }
+.variable-display * { font-weight: 900 !important; }
+</style>
+<style id="script-mesmo-tema">
+.container-main::before { display: none; }
+body:not(.theme-dark) #script .section-title { font-family: 'Chakra Petch', sans-serif; background: linear-gradient(90deg,#d9f0fb,#e4faf4 55%,#fff); color: #06283d; border: 0; border-bottom: 2px solid #9cc8d8; border-radius: 4px 18px 0 0; box-shadow: none; }
+body:not(.theme-dark) #script .card { background: linear-gradient(150deg,#fff,#eef9fb); border: 1px solid #c4e0ea; border-radius: 4px 20px; }
+body:not(.theme-dark) #script .form-control, body:not(.theme-dark) #script .form-select { background-color: #fff; color: #06283d; border-color: #9cc8d8; }
+body:not(.theme-dark) #script .code-block { background: #f4fcfd; color: #06283d; border: 1px solid #c4e0ea; border-left: 5px solid #06b6d4; }
+body:not(.theme-dark) #script .lua-script-actions { background: linear-gradient(150deg,#fff,#eef9fb); border-color: #c4e0ea; }
+body.theme-dark #script .section-title { font-family: 'Chakra Petch', sans-serif; background: linear-gradient(90deg,#19566d,#175450 60%,#103849); color: #f4fbff; border: 0; border-bottom: 2px solid #3d8095; border-radius: 4px 18px 0 0; box-shadow: none; }
+body.theme-dark #script .card { background: #103849; border: 1px solid #2a6478; border-radius: 4px 20px; }
+body.theme-dark #script .form-control, body.theme-dark #script .form-select { background-color: #08222e; color: #f4fbff; border-color: #3d8095; }
+body.theme-dark #script .code-block { background: #092633; color: #f4fbff; border: 1px solid #2a6478; border-left: 5px solid #06b6d4; }
+body.theme-dark #script .lua-script-actions { background: #103849; border-color: #2a6478; }
+</style>
+</head>
 <body>
 <div class="container container-main">
 <div class="text-center mb-4 app-header">
