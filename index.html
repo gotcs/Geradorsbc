@@ -5918,5 +5918,31 @@ end
     desenhar();
 })();
 </script>
+<div id="imagemTela" role="dialog" aria-modal="true" aria-label="Imagem de referência das portas padrão" hidden>
+<button type="button" aria-label="Fechar">✕</button>
+<img alt="Imagem de referência das portas padrão do SBC">
+</div>
+<style>
+#imagemTela { position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center; background:rgba(3,15,24,.92); cursor:zoom-out; }
+#imagemTela[hidden] { display:none; }
+#imagemTela img { max-width:96vw; max-height:94vh; }
+#imagemTela button { position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:1px solid #fff; background:#0b2a3a; color:#fff; cursor:pointer; }
+</style>
+<script id="imagem-em-tela-cheia">
+(function () {
+    var tela = document.getElementById('imagemTela');
+    function fechar() { tela.hidden = true; document.body.style.overflow = ''; }
+    window.addEventListener('message', function (e) {
+        var quadro = document.getElementById('portas-frame');
+        if (!quadro || e.source !== quadro.contentWindow || !e.data || e.data.type !== 'sbc-imagem') return;
+        tela.querySelector('img').src = e.data.src;
+        tela.hidden = false;
+        document.body.style.overflow = 'hidden';
+        tela.querySelector('button').focus();
+    });
+    tela.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+})();
+</script>
 </body>
 </html>
